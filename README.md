@@ -19,6 +19,7 @@ Downloads and plain-English guides: https://stormrig.net/code/
 | `packages/coop-power-loss-ping-monitor` | How-to for detecting coop power loss by watching coop-powered devices |
 | `packages/coop-automation-examples` | Generic Home Assistant coop automation YAML examples with example setpoints |
 | `packages/led-status-automation` | Generic Home Assistant LED status-color automation YAML with hourly re-assert |
+| `packages/status-beacon` | Standalone HTML/CSS/JS status beacon: green OK, amber pulse, red strobe, gray unknown, 60-second test mode |
 
 Each package has its own README, NOTICE disclaimer, and MIT license. Replace every `YOUR_...` placeholder and masked address such as `xxx.xxx.xxx.xxx` with your own values in your private copy. Never commit real tokens, passwords, webhooks, or private network details.
 

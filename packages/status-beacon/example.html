@@ -1,0 +1,87 @@
+<!doctype html>
+<!--
+  Status Beacon example — generic trigger indicator.
+  DISCLAIMER: Provided as-is, with no warranty. You are responsible
+  for your own setup. Back up and test first. No liability for
+  damage, data loss, or downtime; no support is guaranteed.
+  Questions: code@stormrig.net (reviewed as time allows).
+  Do not use a status light as a safety indicator.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status Beacon Example</title>
+  <link rel="stylesheet" href="status-beacon.css">
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0b1b30; color: #f4f7fb;
+      margin: 0; padding: 40px 20px; }
+    .tile { max-width: 420px; margin: 0 auto; background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 20px; }
+    .tile-head { display: flex; justify-content: space-between; align-items: flex-start; }
+    h1 { font-size: 1.3rem; margin: 0; }
+    .temp { text-align: right; color: #b8c7da; }
+    .temp strong { display: block; color: #f4f7fb; font-size: 1.4rem; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    button { border-radius: 999px; padding: 9px 14px; font: inherit; font-weight: 700;
+      cursor: pointer; border: 1px solid #58b7ff; background: transparent; color: #58b7ff; }
+    p.note { color: #b8c7da; }
+    code { font-family: ui-monospace, Menlo, monospace; }
+  </style>
+</head>
+<body>
+  <section class="tile" aria-label="Example tile">
+    <div class="tile-head">
+      <h1>YOUR_TILE_NAME</h1>
+      <!-- Beacon sits upper-right, above the value below it. -->
+      <div>
+        <span id="beacon"></span>
+        <div class="temp"><strong>YOUR_VALUE</strong>YOUR_LABEL</div>
+      </div>
+    </div>
+    <p class="note">Generic example. Wire <code>setState()</code> to your own
+      monitor, sensor, or API check. Placeholders only — replace every
+      <code>YOUR_...</code> value in your private copy.</p>
+    <div class="buttons">
+      <button type="button" data-demo="ok">OK</button>
+      <button type="button" data-demo="warning">Warning</button>
+      <button type="button" data-demo="alarm">Alarm</button>
+      <button type="button" data-demo="unknown">Unknown</button>
+      <button type="button" id="test-alarm">60s alarm test</button>
+    </div>
+    <p class="note">Or open this page with <code>?beacon_test=alarm</code>
+      for a 60-second visual test marked TEST.</p>
+  </section>
+
+  <script src="status-beacon.js"></script>
+  <script>
+    var beacon = StatusBeacon.create(document.querySelector("#beacon"), {
+      label: "YOUR_MONITOR_NAME",
+      state: "ok",
+    });
+
+    document.querySelectorAll("[data-demo]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        beacon.setState(button.dataset.demo);
+      });
+    });
+    document.querySelector("#test-alarm").addEventListener("click", function () {
+      beacon.startTest("alarm", 60);
+    });
+
+    // Example generic trigger: poll your own status endpoint and map
+    // its answer to a beacon state. Replace the placeholder URL and
+    // the field names with your own; never put tokens in page code.
+    //
+    // setInterval(async function () {
+    //   try {
+    //     var res = await fetch("YOUR_STATUS_ENDPOINT");
+    //     var data = await res.json();
+    //     beacon.setState(data.YOUR_STATUS_FIELD); // ok|warning|alarm
+    //   } catch (e) {
+    //     beacon.setState("unknown");
+    //   }
+    // }, 30000);
+  </script>
+</body>
+</html>
