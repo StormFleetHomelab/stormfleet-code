@@ -18,6 +18,7 @@ Downloads and plain-English guides: https://stormrig.net/code/
 | `packages/landing-page-template` | Generic static landing page, no artwork or special fonts |
 | `packages/coop-power-loss-ping-monitor` | How-to for detecting coop power loss by watching coop-powered devices |
 | `packages/coop-automation-examples` | Generic Home Assistant coop automation YAML examples with example setpoints |
+| `packages/led-status-automation` | Generic Home Assistant LED status-color automation YAML with hourly re-assert |
 
 Each package has its own README, NOTICE disclaimer, and MIT license. Replace every `YOUR_...` placeholder and masked address such as `xxx.xxx.xxx.xxx` with your own values in your private copy. Never commit real tokens, passwords, webhooks, or private network details.
 

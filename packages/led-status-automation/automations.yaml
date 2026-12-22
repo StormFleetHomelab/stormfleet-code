@@ -1,0 +1,156 @@
+# LED status automation examples for Home Assistant.
+#
+# DISCLAIMER: Provided as-is, with no warranty. You are responsible for
+# your own setup. Back up and test first. No liability for damage, data
+# loss, or downtime; no support is guaranteed. See NOTICE and LICENSE.
+# Questions: code@stormrig.net (reviewed as time allows).
+#
+# Replace every entity id with your own. The status sensor is expected
+# to report one of these example states: idle, printing, paused, error,
+# or done. If your sensor uses different words, change the "to:" values
+# and the hourly re-assert choices to match. Colors and brightness are
+# examples only. Do not use a status light as a safety indicator.
+
+- id: led_status_idle_example
+  alias: "LED Status Idle (example)"
+  trigger:
+    - platform: state
+      entity_id: sensor.your_device_status
+      to: "idle"
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.your_status_led
+      data:
+        rgb_color: [0, 80, 255]
+        brightness_pct: 60
+  mode: single
+
+- id: led_status_printing_example
+  alias: "LED Status Printing (example)"
+  trigger:
+    - platform: state
+      entity_id: sensor.your_device_status
+      to: "printing"
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.your_status_led
+      data:
+        rgb_color: [0, 255, 80]
+        brightness_pct: 60
+  mode: single
+
+- id: led_status_paused_example
+  alias: "LED Status Paused (example)"
+  trigger:
+    - platform: state
+      entity_id: sensor.your_device_status
+      to: "paused"
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.your_status_led
+      data:
+        rgb_color: [255, 170, 0]
+        brightness_pct: 60
+  mode: single
+
+- id: led_status_error_example
+  alias: "LED Status Error (example)"
+  trigger:
+    - platform: state
+      entity_id: sensor.your_device_status
+      to: "error"
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.your_status_led
+      data:
+        rgb_color: [255, 0, 0]
+        brightness_pct: 80
+  mode: single
+
+- id: led_status_done_example
+  alias: "LED Status Done (example)"
+  trigger:
+    - platform: state
+      entity_id: sensor.your_device_status
+      to: "done"
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.your_status_led
+      data:
+        rgb_color: [170, 80, 255]
+        brightness_pct: 60
+  mode: single
+
+# Hourly re-assert: some lights forget their color after a power blink,
+# a reconnect, or a manual change. Once an hour (and after a Home
+# Assistant restart), re-apply the color for the current status.
+- id: led_status_hourly_reassert_example
+  alias: "LED Status Hourly Re-assert (example)"
+  trigger:
+    - platform: time_pattern
+      minutes: "0"
+    - platform: homeassistant
+      event: start
+  action:
+    - choose:
+        - conditions:
+            - condition: state
+              entity_id: sensor.your_device_status
+              state: "idle"
+          sequence:
+            - service: light.turn_on
+              target:
+                entity_id: light.your_status_led
+              data:
+                rgb_color: [0, 80, 255]
+                brightness_pct: 60
+        - conditions:
+            - condition: state
+              entity_id: sensor.your_device_status
+              state: "printing"
+          sequence:
+            - service: light.turn_on
+              target:
+                entity_id: light.your_status_led
+              data:
+                rgb_color: [0, 255, 80]
+                brightness_pct: 60
+        - conditions:
+            - condition: state
+              entity_id: sensor.your_device_status
+              state: "paused"
+          sequence:
+            - service: light.turn_on
+              target:
+                entity_id: light.your_status_led
+              data:
+                rgb_color: [255, 170, 0]
+                brightness_pct: 60
+        - conditions:
+            - condition: state
+              entity_id: sensor.your_device_status
+              state: "error"
+          sequence:
+            - service: light.turn_on
+              target:
+                entity_id: light.your_status_led
+              data:
+                rgb_color: [255, 0, 0]
+                brightness_pct: 80
+        - conditions:
+            - condition: state
+              entity_id: sensor.your_device_status
+              state: "done"
+          sequence:
+            - service: light.turn_on
+              target:
+                entity_id: light.your_status_led
+              data:
+                rgb_color: [170, 80, 255]
+                brightness_pct: 60
+  mode: single

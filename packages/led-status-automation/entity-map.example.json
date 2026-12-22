@@ -1,0 +1,13 @@
+{
+  "_disclaimer": "Provided as-is, no warranty. You are responsible for your own setup: back up and test first. No liability for damage, data loss, or downtime; no support guaranteed. See NOTICE and LICENSE.",
+  "status_sensor": "sensor.your_device_status",
+  "status_led": "light.your_status_led",
+  "example_states": ["idle", "printing", "paused", "error", "done"],
+  "example_colors_rgb": {
+    "idle": [0, 80, 255],
+    "printing": [0, 255, 80],
+    "paused": [255, 170, 0],
+    "error": [255, 0, 0],
+    "done": [170, 80, 255]
+  }
+}
