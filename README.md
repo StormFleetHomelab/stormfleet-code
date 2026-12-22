@@ -20,3 +20,11 @@ Downloads and plain-English guides: https://stormrig.net/code/
 | `packages/coop-automation-examples` | Generic Home Assistant coop automation YAML examples with example setpoints |
 
 Each package has its own README, NOTICE disclaimer, and MIT license. Replace every `YOUR_...` placeholder and masked address such as `xxx.xxx.xxx.xxx` with your own values in your private copy. Never commit real tokens, passwords, webhooks, or private network details.
+
+## Coming soon: Bambu Lab Home Assistant integration
+
+Custom Home Assistant integration work is in progress and still being tested. There is no download yet, and no release date is promised. Compatibility and support are not guaranteed.
+
+This placeholder is provided for information only, as-is, with no warranty and no guaranteed support. If a public version is released later, back up your system and test carefully before relying on it.
+
+Questions are welcome at **code@stormrig.net**. Messages are reviewed as time allows. Please do not send passwords, tokens, access codes, or private network details.
