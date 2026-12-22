@@ -1,0 +1,36 @@
+{
+  "_disclaimer": "Provided as-is, no warranty. You are responsible for your own setup: back up and test first, especially electrical loads and automations controlling heat, water, or animals. No liability for damage, data loss, or downtime; no support guaranteed. See NOTICE and LICENSE.",
+  "integrations": {
+    "home_assistant": {
+      "enabled": false,
+      "note": "Placeholder only. Never commit a real token. When disabled, coop switches toggle sample state in memory.",
+      "token": "YOUR_LONG_LIVED_ACCESS_TOKEN",
+      "url": "http://YOUR_HOME_ASSISTANT_HOST:8123"
+    },
+    "patch_status": {
+      "enabled": false,
+      "note": "Placeholder. When disabled, the Patch page shows sample hosts."
+    },
+    "smokeping": {
+      "enabled": false,
+      "note": "Placeholder. When disabled, the Latency page shows sample data.",
+      "url": "http://YOUR_SMOKEPING_HOST/smokeping"
+    },
+    "speedtest": {
+      "enabled": false,
+      "history_file": "sample_data.json",
+      "note": "Point this at your own collector output when you wire it up."
+    },
+    "uptime_kuma": {
+      "enabled": false,
+      "note": "Placeholder. When disabled, the Monitoring page shows sample data.",
+      "url": "http://YOUR_KUMA_HOST:3001"
+    }
+  },
+  "site": {
+    "bind": "127.0.0.1",
+    "port": 8090,
+    "subtitle": "Generic public edition \u2014 sample data",
+    "title": "Homelab Command Center"
+  }
+}

@@ -1,0 +1,4 @@
+config.json
+.env
+*.bak-*
+__pycache__/

@@ -1,0 +1,38 @@
+{
+  "_disclaimer": "Provided as-is, no warranty. You are responsible for your own setup: back up and test first, especially electrical loads and automations controlling heat, water, or animals. No liability for damage, data loss, or downtime; no support guaranteed. See NOTICE and LICENSE.",
+  "monitors": [
+    {
+      "name": "Coop Power 1",
+      "type": "ping",
+      "target": "YOUR_COOP_PLUG_1_IP",
+      "interval_seconds": 60,
+      "retry_interval_seconds": 60,
+      "max_retries": 2,
+      "pings_per_check": 3,
+      "notifications": [
+        "YOUR_NOTIFICATION_CHANNEL"
+      ]
+    },
+    {
+      "name": "Coop Power 2",
+      "type": "ping",
+      "target": "YOUR_COOP_PLUG_2_IP",
+      "interval_seconds": 60,
+      "retry_interval_seconds": 60,
+      "max_retries": 2,
+      "pings_per_check": 3,
+      "notifications": [
+        "YOUR_NOTIFICATION_CHANNEL"
+      ]
+    },
+    {
+      "name": "Coop Temp Sensor",
+      "type": "http",
+      "target": "http://YOUR_COOP_SENSOR_IP/YOUR_LIGHTWEIGHT_STATUS_PATH",
+      "interval_seconds": 60,
+      "retry_interval_seconds": 60,
+      "max_retries": 2,
+      "notifications": []
+    }
+  ]
+}

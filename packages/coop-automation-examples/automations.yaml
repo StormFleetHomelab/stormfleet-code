@@ -1,0 +1,139 @@
+# Coop automation examples for Home Assistant.
+#
+# DISCLAIMER: Provided as-is, with no warranty. You are responsible for
+# your own setup. Back up and test first, especially electrical loads
+# and automations controlling heat, water, or animals. No liability for
+# damage, data loss, or downtime; no support is guaranteed. See NOTICE
+# and LICENSE. Questions: code@stormrig.net (reviewed as time allows).
+#
+# Replace every entity id with your own. Temperatures below are EXAMPLE
+# values in degrees Fahrenheit, not instructions for your animals, coop,
+# climate, or equipment. Check load ratings yourself. Keep independent
+# safeguards. Do not automate a display-only water-heater controller or
+# any outlet that must never be switched off.
+
+- id: coop_heat_lamp_on_example
+  alias: "Coop Heat Lamp On (example)"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.coop_temperature
+      below: 30
+  condition:
+    - condition: state
+      entity_id: switch.coop_heat_lamp
+      state: "off"
+  action:
+    - service: switch.turn_on
+      target:
+        entity_id: switch.coop_heat_lamp
+  mode: single
+
+- id: coop_heat_lamp_off_example
+  alias: "Coop Heat Lamp Off (example)"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.coop_temperature
+      above: 32
+  condition:
+    - condition: state
+      entity_id: switch.coop_heat_lamp
+      state: "on"
+  action:
+    - service: switch.turn_off
+      target:
+        entity_id: switch.coop_heat_lamp
+  mode: single
+
+- id: coop_water_pump_on_example
+  alias: "Coop Water Pump On (example)"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.coop_temperature
+      below: 33
+  action:
+    - service: switch.turn_on
+      target:
+        entity_id: switch.coop_water_pump
+  mode: single
+
+- id: coop_water_pump_off_example
+  alias: "Coop Water Pump Off (example)"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.coop_temperature
+      above: 40
+  action:
+    - service: switch.turn_off
+      target:
+        entity_id: switch.coop_water_pump
+  mode: single
+
+- id: coop_brooder_panel_on_example
+  alias: "Coop Brooder Panel On (example)"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.coop_temperature
+      below: 35
+  action:
+    - service: switch.turn_on
+      target:
+        entity_id: switch.coop_brooder_panel
+  mode: single
+
+- id: coop_brooder_panel_off_example
+  alias: "Coop Brooder Panel Off (example)"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.coop_temperature
+      above: 38
+  action:
+    - service: switch.turn_off
+      target:
+        entity_id: switch.coop_brooder_panel
+  mode: single
+
+- id: coop_exhaust_on_example
+  alias: "Coop Exhaust On (example)"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.coop_temperature
+      above: 72
+  action:
+    - service: switch.turn_on
+      target:
+        entity_id: switch.coop_exhaust_fan
+  mode: single
+
+- id: coop_exhaust_off_example
+  alias: "Coop Exhaust Off (example)"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.coop_temperature
+      below: 70
+  action:
+    - service: switch.turn_off
+      target:
+        entity_id: switch.coop_exhaust_fan
+  mode: single
+
+- id: coop_lights_on_example
+  alias: "Coop Lights On (example)"
+  trigger:
+    - platform: time
+      at: "16:00:00"
+  action:
+    - service: switch.turn_on
+      target:
+        entity_id: switch.coop_lights
+  mode: single
+
+- id: coop_lights_off_example
+  alias: "Coop Lights Off (example)"
+  trigger:
+    - platform: time
+      at: "18:00:00"
+  action:
+    - service: switch.turn_off
+      target:
+        entity_id: switch.coop_lights
+  mode: single

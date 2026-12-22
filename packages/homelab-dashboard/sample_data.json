@@ -1,0 +1,245 @@
+{
+  "_disclaimer": "Provided as-is, no warranty. You are responsible for your own setup: back up and test first, especially electrical loads and automations controlling heat, water, or animals. No liability for damage, data loss, or downtime; no support guaranteed. See NOTICE and LICENSE.",
+  "coop": {
+    "humidity_pct": 61,
+    "switches": [
+      {
+        "display_only": false,
+        "id": "heat_lamp_1",
+        "name": "Heat Lamp 1",
+        "state": "on"
+      },
+      {
+        "display_only": false,
+        "id": "heat_lamp_2",
+        "name": "Heat Lamp 2",
+        "state": "on"
+      },
+      {
+        "display_only": false,
+        "id": "brooder_panel",
+        "name": "Brooder Panel",
+        "state": "on"
+      },
+      {
+        "display_only": false,
+        "id": "water_pump",
+        "name": "Water Pump",
+        "state": "off"
+      },
+      {
+        "display_only": false,
+        "id": "interior_led",
+        "name": "Interior LED",
+        "state": "off"
+      },
+      {
+        "display_only": false,
+        "id": "run_led",
+        "name": "Run LED",
+        "state": "off"
+      },
+      {
+        "display_only": false,
+        "id": "exhaust_fan",
+        "name": "Exhaust Fan",
+        "state": "off"
+      },
+      {
+        "display_only": true,
+        "id": "water_heater_controller",
+        "name": "Water Heater Controller",
+        "state": "on"
+      }
+    ],
+    "temperature_f": 34.2,
+    "updated": "sample data"
+  },
+  "latency": [
+    {
+      "avg_ms": 1,
+      "loss_pct": 0,
+      "max_ms": 4,
+      "name": "Gateway"
+    },
+    {
+      "avg_ms": 2,
+      "loss_pct": 0,
+      "max_ms": 6,
+      "name": "NAS"
+    },
+    {
+      "avg_ms": 4,
+      "loss_pct": 0,
+      "max_ms": 18,
+      "name": "Access Point"
+    },
+    {
+      "avg_ms": 14,
+      "loss_pct": 1,
+      "max_ms": 120,
+      "name": "Coop Sensor"
+    },
+    {
+      "avg_ms": 12,
+      "loss_pct": 0,
+      "max_ms": 30,
+      "name": "Outside"
+    }
+  ],
+  "monitors": [
+    {
+      "name": "Gateway",
+      "ping_ms": 1,
+      "status": "up",
+      "target": "xxx.xxx.xxx.xxx",
+      "uptime": "99.98%"
+    },
+    {
+      "name": "NAS",
+      "ping_ms": 2,
+      "status": "up",
+      "target": "xxx.xxx.xxx.xxx",
+      "uptime": "99.95%"
+    },
+    {
+      "name": "Home Assistant",
+      "ping_ms": 3,
+      "status": "up",
+      "target": "xxx.xxx.xxx.xxx",
+      "uptime": "99.90%"
+    },
+    {
+      "name": "Coop Power 1",
+      "ping_ms": 9,
+      "status": "up",
+      "target": "xxx.xxx.xxx.xxx",
+      "uptime": "100%"
+    },
+    {
+      "name": "Coop Power 2",
+      "ping_ms": 11,
+      "status": "up",
+      "target": "xxx.xxx.xxx.xxx",
+      "uptime": "100%"
+    },
+    {
+      "name": "Outside",
+      "ping_ms": 12,
+      "status": "up",
+      "target": "YOUR_OUTSIDE_CHECK",
+      "uptime": "99.99%"
+    }
+  ],
+  "patch_hosts": [
+    {
+      "checked": "sample",
+      "name": "server-01",
+      "os": "Debian 12",
+      "reboot": false,
+      "updates": 0
+    },
+    {
+      "checked": "sample",
+      "name": "nas-01",
+      "os": "Ubuntu 24.04",
+      "reboot": false,
+      "updates": 3
+    },
+    {
+      "checked": "sample",
+      "name": "pi-dashboard",
+      "os": "Raspberry Pi OS",
+      "reboot": false,
+      "updates": 0
+    },
+    {
+      "checked": "sample",
+      "name": "pi-monitor",
+      "os": "Raspberry Pi OS",
+      "reboot": true,
+      "updates": 1
+    }
+  ],
+  "services": [
+    {
+      "detail": "Automation hub",
+      "meta": "Sample",
+      "name": "Home Assistant",
+      "status": "up",
+      "url": "http://YOUR_DEVICE_IP:8123"
+    },
+    {
+      "detail": "File storage",
+      "meta": "Sample",
+      "name": "NAS",
+      "status": "up",
+      "url": "http://YOUR_DEVICE_IP"
+    },
+    {
+      "detail": "Movies and music",
+      "meta": "Sample",
+      "name": "Media Server",
+      "status": "up",
+      "url": "http://YOUR_DEVICE_IP:8096"
+    },
+    {
+      "detail": "Service checks",
+      "meta": "Sample",
+      "name": "Uptime Monitor",
+      "status": "up",
+      "url": "http://YOUR_DEVICE_IP:3001"
+    },
+    {
+      "detail": "Family photos",
+      "meta": "Syncing",
+      "name": "Photo Backup",
+      "status": "warn",
+      "url": "http://YOUR_DEVICE_IP:2283"
+    },
+    {
+      "detail": "Workshop printer",
+      "meta": "Idle",
+      "name": "3D Printer",
+      "status": "up",
+      "url": "http://YOUR_DEVICE_IP"
+    }
+  ],
+  "speedtest": [
+    {
+      "down": 940,
+      "label": "Mon",
+      "up": 880
+    },
+    {
+      "down": 955,
+      "label": "Tue",
+      "up": 902
+    },
+    {
+      "down": 921,
+      "label": "Wed",
+      "up": 870
+    },
+    {
+      "down": 968,
+      "label": "Thu",
+      "up": 915
+    },
+    {
+      "down": 949,
+      "label": "Fri",
+      "up": 899
+    },
+    {
+      "down": 932,
+      "label": "Sat",
+      "up": 884
+    },
+    {
+      "down": 960,
+      "label": "Sun",
+      "up": 908
+    }
+  ]
+}

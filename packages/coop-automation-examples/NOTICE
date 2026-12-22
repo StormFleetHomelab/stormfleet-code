@@ -1,0 +1,32 @@
+DISCLAIMER — PLEASE READ BEFORE USING THIS MATERIAL
+
+This material is provided "as is", with no warranty of any kind,
+express or implied. It is a hobby project shared for learning and
+adaptation. It is not a commercial product and it is not safety
+equipment.
+
+You are responsible for your own setup, your own wiring, and your own
+automations. Before using any of this with real devices:
+
+  * Back up your existing configuration first.
+  * Test everything in a safe, supervised way before relying on it.
+  * Treat electrical work with respect. If you are not qualified to
+    work on mains wiring, hire someone who is.
+  * Never let hobby automation be the only protection for animals,
+    heating, water, or anything else that can cause harm if it
+    fails. Keep independent safeguards in place.
+  * Check ratings yourself. A switch, plug, or relay that is fine
+    for a lamp may not be fine for a heater.
+
+To the fullest extent allowed by law, the authors are not liable for
+any damage, data loss, downtime, injury, or other loss resulting
+from the use, misuse, or failure of this material — including
+automations that switch real loads on or off.
+
+No support is guaranteed. Questions are welcome at code@stormrig.net and
+messages are reviewed as time allows, but there is no promise of
+fixes, updates, or compatibility with your hardware or software
+versions. Please do not send passwords, tokens, or private network
+details.
+
+See LICENSE for the MIT license terms.

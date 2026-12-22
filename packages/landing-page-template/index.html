@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  Generic homelab landing page template.
+  DISCLAIMER: Provided as-is, with no warranty. You are responsible for
+  your own setup. Back up and test first. No liability for damage, data
+  loss, or downtime; no support is guaranteed. See NOTICE and LICENSE.
+  Questions: code@stormrig.net (reviewed as time allows).
+  Replace every YOUR_ placeholder before publishing your copy.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YOUR_HOMELAB_NAME</title>
+  <meta name="description" content="A friendly public landing page for YOUR_HOMELAB_NAME.">
+  <style>
+    :root { color-scheme: dark; --bg:#071426; --card:rgba(255,255,255,.08);
+      --text:#f4f7fb; --muted:#b8c7da; --accent:#58b7ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:system-ui,-apple-system,
+      "Segoe UI",sans-serif; color:var(--text);
+      background:radial-gradient(circle at top,#173d66,var(--bg) 58%); }
+    main { width:min(920px,92vw); margin:0 auto; padding:64px 0; }
+    .badge { display:inline-block; padding:6px 12px; border:1px solid var(--accent);
+      border-radius:999px; color:var(--accent); font-weight:700; }
+    h1 { font-size:clamp(2.6rem,8vw,5.5rem); line-height:.95; margin:24px 0 16px; }
+    .lead { font-size:1.25rem; color:var(--muted); max-width:42rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:18px; margin:36px 0; }
+    .card { background:var(--card); border:1px solid rgba(255,255,255,.16);
+      border-radius:20px; padding:22px; backdrop-filter:blur(8px); }
+    .card p { color:var(--muted); }
+    a.button { display:inline-block; background:var(--accent); color:#04111f;
+      font-weight:800; text-decoration:none; padding:13px 20px; border-radius:999px; }
+    footer { color:var(--muted); margin-top:44px; font-size:.95rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">YOUR_TAGLINE</span>
+    <h1>YOUR_HOMELAB_NAME</h1>
+    <p class="lead">YOUR_SHORT_INTRODUCTION. Keep public copy friendly and
+      general. Do not publish private addresses, account details, or a map
+      of your real network.</p>
+    <p><a class="button" href="YOUR_DOWNLOADS_URL">Browse downloads</a></p>
+    <section class="grid" aria-label="Highlights">
+      <article class="card"><h2>Build</h2><p>YOUR_BUILD_HIGHLIGHT.</p></article>
+      <article class="card"><h2>Monitor</h2><p>YOUR_MONITORING_HIGHLIGHT.</p></article>
+      <article class="card"><h2>Share</h2><p>YOUR_SHARING_HIGHLIGHT.</p></article>
+    </section>
+    <footer>
+      <p>Downloads are provided as-is, with no warranty. You are responsible
+        for your own setup. Back up and test first.</p>
+      <p>Questions: <a href="mailto:YOUR_CONTACT_EMAIL">YOUR_CONTACT_EMAIL</a></p>
+    </footer>
+  </main>
+</body>
+</html>

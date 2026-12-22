@@ -1,0 +1,10 @@
+{
+  "_disclaimer": "Provided as-is, no warranty. You are responsible for your own setup: back up and test first, especially electrical loads and automations controlling heat, water, or animals. No liability for damage, data loss, or downtime; no support guaranteed. See NOTICE and LICENSE.",
+  "temperature_sensor": "sensor.coop_temperature",
+  "heat_lamp": "switch.coop_heat_lamp",
+  "water_pump": "switch.coop_water_pump",
+  "brooder_panel": "switch.coop_brooder_panel",
+  "exhaust_fan": "switch.coop_exhaust_fan",
+  "lights": "switch.coop_lights",
+  "display_only_never_automate": "switch.coop_water_heater_controller"
+}
